@@ -1,0 +1,66 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.numeric_std.all;
+
+ENTITY selectSpeed is 
+	Port ( SeletedSpeed : in  std_logic_vector( 3 downto 0 );
+			 Clkin : in std_logic;
+			 toHex : out std_logic_vector( 41 downto 0 );
+			 Clkout : out std_logic; );
+END selectSpeed;
+
+ARCHITECTURE Behaviour OF selectSpeed IS
+BEGIN
+
+TYPE Speed	IS (EZ,MED,HARD);
+SIGNAL Speed : Speed := EZ;
+
+SIGNAL hardclk : std_logic;
+SIGNAL medclk : std_logic;
+SIGNAL ezclk : std_logic;
+SIGNAL stringOut : string(1 to 6);
+
+
+component PreScale is 
+GENERIC (N : INTEGER := 1 );
+PORT
+	(
+		Clkin : IN std_logic;
+		Clkout : OUT std_logic
+	);
+END component;
+
+component wordtoHex is 
+	Port ( mustBe6Char : in  string( 1 to 6 );
+			  WordOut : out std_logic_vector( 41 downto 0 ) );
+END component;
+
+PS0 : PreScale generic map (N <= 23) port map  (Clkin <= Clkin, Clkout <= hard); --Hard 2^26 / 50 MHz
+PS1 : PreScale generic map (N <= 1) port map  (Clkin <= hard, Clkout <= med); --Med double the time of hard
+PS2 : PreScale generic map (N <= 1) port map  (Clkin <= med, Clkout <= ez); --Ez double the time of Med
+WTH : wordtoHex port map ( mustBe6Char <= stringOut, WordOut <= toHex);
+
+CASE Speed IS
+	 IF SeletedSpeed = "001" THEN Speed <= EZ;
+	 IF SeletedSpeed = "010" THEN Speed <= MED;
+	 IF SeletedSpeed = "100" THEN Speed <= HARD;
+	 WHEN others =>  Speed <= Speed;
+	 END CASE;
+	 
+
+	 
+	 
+
+-- Each Case Does:	 
+PROCESS (Speed)
+BEGIN
+	CASE Speed IS
+		WHEN EZ => 
+						stringOut <= "EZ"; Clkout <= ezclk;
+		WHEN MED =>
+						stringOut <= "MED"; Clkout <= medclk;
+		WHEN HARD =>
+						stringOut <= "HARD"; Clkout <= hardclk;
+END CASE;
+
+END Behaviour;
