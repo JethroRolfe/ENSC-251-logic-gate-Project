@@ -19,7 +19,12 @@ PORT
 	);
 END component; 
 
-SIGNAL 
+CONSTANT N : INTEGER := 1;
+SIGNAL Load : std_logic_vector(N-1 downto 0) := (others => '0');
+SIGNAL Clear : std_logic := '0';
+SIGNAL Enable : std_logic := '0';
+SIGNAL Clkin : std_logic := '0';
+SIGNAL RegOut : std_logic_vector(N-1 downto 0);
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 

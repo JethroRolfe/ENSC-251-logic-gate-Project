@@ -12,7 +12,8 @@ Port ( D : in  unsigned( 3 downto 0 );
 			 Y : out std_logic_vector( 6 downto 0 ) );
 END component; 
 
-SIGNAL 
+SIGNAL D : unsigned(3 downto 0) := (others => '0');
+SIGNAL Y : std_logic_vector(6 downto 0);
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 

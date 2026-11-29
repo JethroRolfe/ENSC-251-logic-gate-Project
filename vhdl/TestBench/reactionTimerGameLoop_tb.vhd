@@ -19,7 +19,11 @@ PORT
 	);
 END component; 
 
-SIGNAL 
+SIGNAL Clkin : std_logic := '0';
+SIGNAL KEY : std_logic_vector(3 downto 0) := (others => '0');
+SIGNAL SW : std_logic_vector(2 downto 0) := (others => '0');
+SIGNAL HexOut : std_logic_vector(41 downto 0);
+SIGNAL LEDR : std_logic_vector(9 downto 0);
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 

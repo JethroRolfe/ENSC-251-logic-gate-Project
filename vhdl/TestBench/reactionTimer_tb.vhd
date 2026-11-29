@@ -23,7 +23,16 @@ PORT
 	);
 END component; 
 
-SIGNAL 
+SIGNAL CLOCK_50 : std_logic := '0';
+SIGNAL KEY : std_logic_vector(3 downto 0) := (others => '0');
+SIGNAL SW : std_logic_vector(9 downto 0) := (others => '0');
+SIGNAL LEDR : std_logic_vector(9 downto 0);
+SIGNAL HEX0 : std_logic_vector(6 downto 0);
+SIGNAL HEX1 : std_logic_vector(6 downto 0);
+SIGNAL HEX2 : std_logic_vector(6 downto 0);
+SIGNAL HEX3 : std_logic_vector(6 downto 0);
+SIGNAL HEX4 : std_logic_vector(6 downto 0);
+SIGNAL HEX5 : std_logic_vector(6 downto 0);
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 

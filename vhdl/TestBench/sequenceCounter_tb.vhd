@@ -18,7 +18,11 @@ PORT
 	);
 END component; 
 
-SIGNAL 
+SIGNAL unsignLoad : unsigned(3 downto 0) := (others => '0');
+SIGNAL Load : std_logic := '0';
+SIGNAL Enable : std_logic := '0';
+SIGNAL Clkin : std_logic := '0';
+SIGNAL unsignOut : unsigned(3 downto 0);
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 

@@ -16,7 +16,8 @@ PORT
 	);
 END component; 
 
-SIGNAL 
+SIGNAL Clkin : std_logic := '0';
+SIGNAL Clkout : std_logic;
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 

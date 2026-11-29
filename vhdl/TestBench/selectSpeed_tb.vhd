@@ -14,7 +14,10 @@ Port ( SeletedSpeed : in  std_logic_vector( 2 downto 0 );
 			 Clkout : out std_logic );
 END component; 
 
-SIGNAL 
+SIGNAL SeletedSpeed : std_logic_vector(2 downto 0) := (others => '0');
+SIGNAL Clkin : std_logic := '0';
+SIGNAL toHex : std_logic_vector(41 downto 0);
+SIGNAL Clkout : std_logic;
 
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
