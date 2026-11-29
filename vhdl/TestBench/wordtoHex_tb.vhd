@@ -55,6 +55,8 @@ BEGIN
     wait for ALongTime;
     assert WordOut = AlastHex report "AlastHex wrong" severity error;
 
+    report "wordtoHex_tb done: no errors above means all tests passed";
+
     wait for 100 ns;
     assert false report "simulation ended" severity failure;
 END PROCESS;
