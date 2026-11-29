@@ -21,7 +21,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : PreScale port map ( Clkin => , Clkout =>  ); 
+DUT : PreScale port map ( Clkin => Clkin, Clkout => Clkout ); 
 
 CLK : PROCESS
 

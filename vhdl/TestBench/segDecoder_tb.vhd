@@ -17,7 +17,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : segDecoder port map ( D => , Y =>  ); 
+DUT : segDecoder port map ( D => D, Y => Y ); 
 
 CLK : PROCESS
 

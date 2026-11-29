@@ -23,7 +23,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : sequenceCounter port map ( unsignLoad => , Load => , Enable => , Clkin => , unsignOut =>  ); 
+DUT : sequenceCounter port map ( unsignLoad => unsignLoad, Load => Load, Enable => Enable, Clkin => Clkin, unsignOut => unsignOut ); 
 
 CLK : PROCESS
 

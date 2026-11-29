@@ -17,7 +17,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : wordtoHex port map ( mustBe6Char => , WordOut =>  ); 
+DUT : wordtoHex port map ( mustBe6Char => mustBe6Char, WordOut => WordOut ); 
 
 CLK : PROCESS
 

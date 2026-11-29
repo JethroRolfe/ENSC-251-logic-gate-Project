@@ -17,7 +17,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : unsignToHex port map ( D => , Y =>  ); 
+DUT : unsignToHex port map ( D => D, Y => Y ); 
 
 CLK : PROCESS
 

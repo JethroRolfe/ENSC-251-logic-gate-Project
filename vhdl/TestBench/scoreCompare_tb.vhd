@@ -17,7 +17,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : scoreCompare port map ( ChoosenNumber => , PausedAtNumber => , Score =>  ); 
+DUT : scoreCompare port map ( ChoosenNumber => ChoosenNumber, PausedAtNumber => PausedAtNumber, Score => Score ); 
 
 CLK : PROCESS
 

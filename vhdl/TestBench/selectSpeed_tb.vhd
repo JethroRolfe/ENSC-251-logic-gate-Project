@@ -19,7 +19,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : selectSpeed port map ( SeletedSpeed => , Clkin => , toHex => , Clkout =>  ); 
+DUT : selectSpeed port map ( SeletedSpeed => SeletedSpeed, Clkin => Clkin, toHex => toHex, Clkout => Clkout ); 
 
 CLK : PROCESS
 

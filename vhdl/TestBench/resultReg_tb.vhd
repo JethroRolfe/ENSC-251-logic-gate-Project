@@ -24,7 +24,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : resultReg port map ( Load => , Clear => , Enable => , Clkin => , RegOut =>  ); 
+DUT : resultReg port map ( Load => Load, Clear => Clear, Enable => Enable, Clkin => Clkin, RegOut => RegOut ); 
 
 CLK : PROCESS
 

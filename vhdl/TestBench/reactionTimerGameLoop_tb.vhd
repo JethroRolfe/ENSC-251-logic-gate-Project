@@ -24,7 +24,7 @@ SIGNAL
 CONSTANT MaxWait : INTEGER := 20; --worst case 
 BEGIN 
 
-DUT : reactionTimerGameLoop port map ( Clkin => , KEY => , SW => , HexOut => , LEDR =>  ); 
+DUT : reactionTimerGameLoop port map ( Clkin => Clkin, KEY => KEY, SW => SW, HexOut => HexOut, LEDR => LEDR ); 
 
 CLK : PROCESS
 

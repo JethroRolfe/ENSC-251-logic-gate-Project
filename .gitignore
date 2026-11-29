@@ -1,0 +1,21 @@
+# Quartus build/compile output (regenerated on every compile)
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.flock
+*.rpt
+*.summary
+*.smsg
+*.sof
+*.pof
+
+# Backups
+*.bak
+bak/
+
+# IDE
+.idea/workspace.xml
+.idea/shelf/
