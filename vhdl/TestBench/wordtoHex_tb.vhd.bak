@@ -1,0 +1,24 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.numeric_std.all;
+
+ENTITY adsasd_tb IS 
+END dsada_tb; 
+
+ARCHITECTURE Sim OF sdasd_tb IS
+
+component asdasd IS 
+Port (
+        );
+END component; 
+
+SIGNAL 
+
+CONSTANT MaxWait : INTEGER := 20; --worst case 
+BEGIN 
+
+DUT : hgj port map (  ); 
+
+CLK : PROCESS
+
+END Sim;
