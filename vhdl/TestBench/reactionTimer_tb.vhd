@@ -1,6 +1,6 @@
 -- File: reactionTimer_tb.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
+-- Authors: Jethro Rolfe, Yatin Mittal
 --
 -- Purpose:
 -- Functional verification of the top-level
