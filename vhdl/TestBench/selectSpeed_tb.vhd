@@ -1,7 +1,20 @@
 -- File: selectSpeed_tb.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
--- Purpose: Testbench for selectSpeed: checks all 8 switch codes and the EZ, MED, HARD tick timing
+-- Authors: Jethro Rolfe, Yatin Mittal
+--
+-- Purpose:
+-- Functional verification of selectSpeed.
+-- Tests all eight switch input combinations (000–111),
+-- verifies Easy, Medium and Hard speed selection,
+-- checks seven-segment display outputs, and verifies
+-- the timing intervals between clock enable ticks
+-- for all three difficulty levels.
+--
+-- Responsibility:
+-- The named authors are responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, test coverage and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
