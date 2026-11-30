@@ -1,7 +1,16 @@
 -- File: segDecoder.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: 4-bit hex digit to seven-segment pattern decoder
+--
+-- Purpose:
+-- Converts a 4-bit hexadecimal value (0-F)
+-- into the corresponding seven-segment display
+-- pattern for a DE10-Standard HEX display.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
