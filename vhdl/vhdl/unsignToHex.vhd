@@ -1,7 +1,18 @@
 -- File: unsignToHex.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Digit 0 to 9 to seven-segment pattern, blank for 10 to 15
+--
+-- Purpose:
+-- Converts decimal digits 0 through 9 into
+-- seven-segment display patterns. Values
+-- 10 through 15 produce a blank display.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
+
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
