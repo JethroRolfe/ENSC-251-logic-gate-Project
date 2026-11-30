@@ -1,7 +1,19 @@
 -- File: sequenceCounter_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for sequenceCounter: checks load, enable and 9 to 0 wraparound
+--
+-- Purpose:
+-- Functional verification of sequenceCounter.
+-- Tests initial value, enable control, loading,
+-- value holding, counting from 0 to 9, automatic
+-- wraparound from 9 back to 0, and load priority
+-- when Load and Enable are both active.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, test coverage and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
