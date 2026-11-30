@@ -1,6 +1,6 @@
 -- File: stringToHex.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
+-- Authors: Jethro Rolfe 
 --
 -- Purpose:
 -- Converts a single character into the corresponding
