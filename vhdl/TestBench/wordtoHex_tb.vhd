@@ -1,7 +1,12 @@
 -- File: wordtoHex_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for wordtoHex: checks game words on HEX5 to HEX0
+-- Purpose: Testbench for wordtoHex. Checks that six-character words map to
+--          the correct seven-segment patterns on HEX5 to HEX0 ("Start",
+--          "P1", "tie", all blanks, and a single character on HEX0).
+-- Responsibility: The named authors are responsible for this code
+-- and can explain its design, implementation, and verification.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
