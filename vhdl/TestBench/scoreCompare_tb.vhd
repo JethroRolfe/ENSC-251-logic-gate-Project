@@ -40,13 +40,13 @@ BEGIN
     wait for ALongTime;
     assert Score = 4 report "5 vs 1 should be 4" severity error;
 
- -- abs(9-0) = 9
+ -- abs(0-9) = 9
     ChoosenNumber <= to_unsigned(0, 4);
     PausedAtNumber <= to_unsigned(9, 4);
     wait for ALongTime;
     assert Score = 9 report "0 vs 9 should be 9" severity error;
 
-  --abs(0-9) = 9
+  --abs(9-0) = 9
     ChoosenNumber <= to_unsigned(9, 4);
     PausedAtNumber <= to_unsigned(0, 4);
     wait for ALongTime;
