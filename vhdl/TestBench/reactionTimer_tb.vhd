@@ -1,7 +1,19 @@
 -- File: reactionTimer_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for reactionTimer: checks the top-level HEX and LED wiring and unused switches
+--
+-- Purpose:
+-- Functional verification of the top-level
+-- reactionTimerGame module. Verifies board-level
+-- connections including HEX displays, LEDs,
+-- pushbuttons, speed selection, and unused switch
+-- behavior.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, test coverage and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
