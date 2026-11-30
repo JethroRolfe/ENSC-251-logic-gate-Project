@@ -1,3 +1,17 @@
+-- File: debounce.vhd
+-- Group: 35
+-- Authors: Yatin Mittal
+--
+-- Purpose:
+-- Synchronizes and debounces active-low pushbuttons.
+-- Produces a stable output signal only after the
+-- button input has remained unchanged for 2^N clocks.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
