@@ -1,7 +1,13 @@
 -- File: reactionTimerGameLoop.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Main game FSM: setup, both player turns, scoring and display
+-- Purpose: Main game FSM. Handles setup (speed selection), both player
+--          turns, target latching, scoring, Soft and Hard Reset, and the
+--          HEX and LED display. Instantiates the debouncers, prescalers,
+--          sequence counter, result registers, score comparators and
+--          target generator.
+-- Responsibility: The named authors are responsible for this code
+-- and can explain its design, implementation, and verification.
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
