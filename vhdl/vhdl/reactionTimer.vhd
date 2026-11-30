@@ -1,7 +1,16 @@
 -- File: reactionTimer.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: connects the game loop to the DE10-Standard keys, switches, LEDs and HEX displays
+--
+-- Purpose:
+-- Top-level module connecting the reaction timer game
+-- to the DE10-Standard FPGA board. Maps switches,
+-- pushbuttons, LEDs and HEX displays to the game logic.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;

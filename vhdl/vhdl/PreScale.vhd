@@ -1,7 +1,14 @@
 -- File: PreScale.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Clock out one pulse every 2^N clock in
+--
+-- Purpose:
+-- Generic clock prescaler. Generates a one-clock-cycle pulse
+-- every 2^N input clock cycles.
+--
+-- Responsibility:
+-- The named author is responsible for this code and can explain
+-- its design, implementation, verification and testing.
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;

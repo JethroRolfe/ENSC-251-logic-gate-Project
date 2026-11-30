@@ -1,7 +1,17 @@
 -- File: targetGenerator.vhd
 -- Group: 35
--- Authors: Yatin Mittal
--- Purpose: 16-bit LFSR (seed ACE1) that latches a random target digit 0 to 9
+-- Authors: Yatin Mittal, Jethro Rolfe
+--
+-- Purpose:
+-- Generates a pseudo-random target digit from 0 to 9
+-- using a 16-bit Linear Feedback Shift Register (LFSR).
+-- A new target is latched when requested by the game FSM.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

@@ -1,7 +1,17 @@
 -- File: stringToHex.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
--- Purpose: One character to seven-segment pattern decoder
+-- Authors: Jethro Rolfe 
+--
+-- Purpose:
+-- Converts a single character into the corresponding
+-- seven-segment display pattern. Supports the letters,
+-- digits and symbols required by the reaction timer game.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

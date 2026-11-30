@@ -1,7 +1,17 @@
 -- File: sequenceCounter.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Loadable 0 to 9 sequence counter
+--
+-- Purpose:
+-- Loadable decimal sequence counter that counts
+-- from 0 to 9 and wraps back to 0. Used as the
+-- moving sequence that players attempt to stop
+-- on the target digit.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
 
 
 LIBRARY ieee;

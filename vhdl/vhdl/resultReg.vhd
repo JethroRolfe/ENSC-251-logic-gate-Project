@@ -1,7 +1,16 @@
 -- File: resultReg.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Player result register compontent from genericLoadClearReg
+--
+-- Purpose:
+-- Player result register used to store a player's
+-- captured sequence value after pressing Stop.
+-- Implemented using genericLoadClearReg.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;

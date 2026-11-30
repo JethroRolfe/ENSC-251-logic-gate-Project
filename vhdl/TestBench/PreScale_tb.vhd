@@ -1,7 +1,17 @@
 -- File: PreScale_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for PreScale: checks the gap between ticks is 2^N clocks
+--
+-- Purpose:
+-- Functional verification of the PreScale module.
+-- Verifies that output pulses occur every 2^N
+-- input clock cycles.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

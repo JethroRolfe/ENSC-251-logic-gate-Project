@@ -1,8 +1,16 @@
 -- File: genericLoadClearReg.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
--- Purpose: N-bit register with load enable and synchronous clear
--- Student Jethro Rolfe - 301638971; Student Kael Wickenhauser - 301643045; Student Yatin Mittal - 301642120
+-- Authors: Jethro Rolfe, Yatin Mittal 
+--
+-- Purpose:
+-- Generic N-bit register with synchronous load and
+-- synchronous clear. Stores data when enabled and
+-- holds its value otherwise.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
