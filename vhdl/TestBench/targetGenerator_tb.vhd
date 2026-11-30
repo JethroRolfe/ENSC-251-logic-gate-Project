@@ -1,7 +1,12 @@
 -- File: targetGenerator_tb.vhd
 -- Group: 35
 -- Authors: Yatin Mittal
--- Purpose: Testbench for targetGenerator: checks reset, range 0 to 9, hold, all digits and Clear
+-- Purpose: Self-checking testbench for targetGenerator. Checks the reset
+--          value, that every target is 0 to 9, that all ten digits occur,
+--          that the target holds between Latch pulses, that the sequence
+--          repeats after a Clear (fixed seed), and that Clear beats Latch.
+-- Responsibility: The named authors are responsible for this code
+-- and can explain its design, implementation, and verification
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
