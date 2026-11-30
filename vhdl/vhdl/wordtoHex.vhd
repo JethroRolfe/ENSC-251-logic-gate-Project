@@ -1,7 +1,17 @@
--- File: wordtoHex.vhd
+-- File: wordToHex.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Must be Six character word to six seven-segment patterns (HEX5 to HEX0)
+--
+-- Purpose:
+-- Converts a six-character word into six
+-- seven-segment display patterns (HEX5 to HEX0)
+-- using six instances of stringToHex.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, verification
+-- and testing.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
