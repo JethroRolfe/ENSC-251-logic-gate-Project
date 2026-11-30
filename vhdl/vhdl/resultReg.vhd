@@ -20,7 +20,7 @@ ENTITY resultReg  IS
 GENERIC (N : INTEGER := 1 ); --N can be any interger
 PORT
 	(
-		Load : IN std_logic_vector(N-1 downto 0);
+		Load : IN std_logic_vector(N-1 downto 0); 
 		Clear : IN std_logic;
 		Enable : IN std_logic;
 		Clkin : IN std_logic;
@@ -43,5 +43,6 @@ END component;
 BEGIN
 
 LCR0 : genericLoadClearReg generic map ( N => N ) port map (Load => Load, Clear => Clear, Enable => Enable, Clkin => Clkin, RegOut => RegOut );
+--Stores Player Score
 
 END Behavior;

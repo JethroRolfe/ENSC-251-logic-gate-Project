@@ -23,13 +23,5 @@ END scoreCompare;
 
 ARCHITECTURE Behaviour OF scoreCompare IS
 BEGIN
-        Score <= to_unsigned(abs(to_integer(ChoosenNumber)-to_integer(PausedAtNumber)), 4);
+        Score <= to_unsigned(abs(to_integer(ChoosenNumber)-to_integer(PausedAtNumber)), 4); --abs difference of tbe 2 numbers
 END Behaviour;
-
-	-- Absolute-difference scoring:
--- Score = |Target - PlayerNumber|
---
--- Note:
--- A circular (wrap-around) implementation could instead
--- use the shortest distance around the sequence
--- (e.g. 9 -> 0 -> 1 would give 2 instead of 8).

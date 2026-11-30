@@ -37,12 +37,12 @@ BEGIN
 
 IF rising_edge(Clkin) THEN
 IF Load = '1' THEN
-count <= unsignLoad;
+count <= unsignLoad; -- load
 ELSIF Enable = '1' THEN
-IF count = 9 THEN
-count <= (OTHERS => '0');
+IF count = 9 THEN -- next clock cycle go to 0
+count <= (OTHERS => '0'); 
 ELSE
-count <= count+1;
+count <= count+1; -- Count +1
 END IF;
 END IF;
 END IF;

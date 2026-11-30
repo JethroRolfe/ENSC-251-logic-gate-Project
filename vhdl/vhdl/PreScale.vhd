@@ -35,6 +35,6 @@ END IF;
 
 END PROCESS;
 
-Clkout <= '1' WHEN count = (2**N)-1 ELSE '0';
+Clkout <= '1' WHEN count = (2**N)-1 ELSE '0'; -- When max size of count, clkout = 1
 
 END Behavior;

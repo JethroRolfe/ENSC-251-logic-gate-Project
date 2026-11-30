@@ -29,12 +29,12 @@ END selectSpeed;
 ARCHITECTURE Behaviour OF selectSpeed IS
 
 TYPE SpeedType	IS (EZ,MED,HARD);
-SIGNAL Speed : SpeedType := EZ;
+SIGNAL Speed : SpeedType := EZ; --starts on the slowest
 
-SIGNAL hardclk : std_logic;
-SIGNAL medclk : std_logic;
-SIGNAL ezclk : std_logic;
-SIGNAL stringOut : string(1 to 6);
+SIGNAL hardclk : std_logic; -- fastest clock
+SIGNAL medclk : std_logic; -- middle clock
+SIGNAL ezclk : std_logic; -- slowest clock
+SIGNAL stringOut : string(1 to 6); -- 
 
 
 component PreScale is 
@@ -52,18 +52,20 @@ component wordtoHex is
 END component;
 BEGIN
 
-PS0 : PreScale generic map (N => HardN) port map  (Clkin => Clkin, Clkout => hardclk); --Hard 2^26 / 50 MHz
-PS1 : PreScale generic map (N => MedN) port map  (Clkin => Clkin, Clkout => medclk); --Med double the time of hard
-PS2 : PreScale generic map (N => EzN) port map  (Clkin => Clkin, Clkout => ezclk); --Ez double the time of Med
+PS0 : PreScale generic map (N => HardN) port map  (Clkin => Clkin, Clkout => hardclk); --Hard 2^24 / 50 MHz = ~3 Hz
+PS1 : PreScale generic map (N => MedN) port map  (Clkin => Clkin, Clkout => medclk); --Med 2^25 / 50 Mhz = ~1.5 Hz
+PS2 : PreScale generic map (N => EzN) port map  (Clkin => Clkin, Clkout => ezclk); --Ez 2^26 / 50 Mhz = ~0.75 Hz
 WTH : wordtoHex port map ( mustBe6Char => stringOut, WordOut => toHex);
 
 PROCESS (Clkin)
 BEGIN
 IF rising_edge(Clkin) THEN
+
+-- How we change cases:
 CASE SeletedSpeed IS
-	 WHEN "001" => Speed <= EZ;
-	 WHEN "010" => Speed <= MED;
-	 WHEN "100" => Speed <= HARD;
+	 WHEN "001" => Speed <= EZ; --Input (SW) is 001
+	 WHEN "010" => Speed <= MED; --Input (SW) is 010
+	 WHEN "100" => Speed <= HARD; --Input (SW) is 100
 	 WHEN others =>  Speed <= Speed;
 END CASE;
 END IF;
@@ -74,11 +76,11 @@ PROCESS (Speed, ezclk, medclk, hardclk)
 BEGIN
 	CASE Speed IS
 		WHEN EZ =>
-						stringOut <= "EZ    "; Clkout <= ezclk;
+						stringOut <= "EZ    "; Clkout <= ezclk; --Print Ez, and set clock to Ez
 		WHEN MED =>
-						stringOut <= "MED   "; Clkout <= medclk;
+						stringOut <= "MED   "; Clkout <= medclk; --Print MED, and set clock to MED
 		WHEN HARD =>
-						stringOut <= "HARD  "; Clkout <= hardclk;
+						stringOut <= "HARD  "; Clkout <= hardclk; --Print HARD, and set clock to HARD
 END CASE;
 END PROCESS;
 
