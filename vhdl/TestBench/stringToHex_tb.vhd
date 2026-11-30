@@ -1,7 +1,13 @@
 -- File: stringToHex_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for stringToHex: checks the letters and digits the game uses
+-- Purpose: Testbench for stringToHex. Checks the characters the game
+--          displays (S, t, A, r, P, 1, 2, I, E, Z, M, D, H), that lowercase
+--          matches uppercase, and that a space and an unknown character
+--          give a blank display.
+-- Responsibility: The named authors are responsible for this code
+-- and can explain its design, implementation, and verification.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
