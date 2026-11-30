@@ -1,3 +1,19 @@
+-- File: reactionTimerGameLoop_tb.vhd
+-- Group: 35
+-- Authors: Yatin Mittal
+--
+-- Purpose:
+-- Functional verification of the reactionTimerGameLoop
+-- finite state machine. Simulates complete gameplay
+-- including speed selection, target generation,
+-- Player 1 and Player 2 turns, compare state,
+-- winner determination, soft reset and hard reset.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, test coverage and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
