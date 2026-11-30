@@ -1,6 +1,6 @@
 -- File: targetGenerator.vhd
 -- Group: 35
--- Authors: Yatin Mittal, Jethro Wolfe
+-- Authors: Yatin Mittal, Jethro Rolfe
 --
 -- Purpose:
 -- Generates a pseudo-random target digit from 0 to 9
