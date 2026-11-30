@@ -1,7 +1,17 @@
 -- File: genericLoadClearReg_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for genericLoadClearReg: checks load, enable, hold and clear
+--
+-- Purpose:
+-- Functional verification of genericLoadClearReg.
+-- Verifies initialization, loading, enable control,
+-- value holding, clear operation, and clear priority.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
