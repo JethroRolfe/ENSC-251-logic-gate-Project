@@ -1,7 +1,12 @@
 -- File: unsignToHex_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for unsignToHex: checks 0 to 9 and blank for 10 to 15
+-- Purpose: Testbench for unsignToHex. Checks the seven-segment patterns
+--          for digits 0 to 9 and that inputs 10, 12 and 15 give a blank
+--          display.
+-- Responsibility: The named authors are responsible for this code
+-- and can explain its design, implementation, and verification.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
