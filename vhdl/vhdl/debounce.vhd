@@ -18,24 +18,24 @@ USE ieee.numeric_std.all;
 
 ENTITY debounce IS 
 GENERIC ( 
-  N : INTEGER := 20
+  N : INTEGER := 20 -- debounce time 
   );
 
 PORT (
-    Clkin    : IN std_logic;
-    ButtonIn : IN std_logic;
+    Clkin    : IN std_logic; -- main 50 Hz clock 
+    ButtonIn : IN std_logic; -- push button 
     Clean    : OUT std_logic
 );
 END debounce; 
 
 ARCHITECTURE Behavior OF debounce IS 
-
+-- 2 flip flop synchronizer, 0 may go meta stable - in between two places, 1 is the clean copy 
 SIGNAL Sync0 : std_logic := '0';
 SIGNAL Sync1 : std_logic := '0';
 
-SIGNAL Counter : unsigned(N-1 downto 0) := (others => '0');
+SIGNAL Counter : unsigned(N-1 downto 0) := (others => '0'); --how many clocks in a row the input has differed from state 
 
-SIGNAL State : std_logic := '0'; 
+SIGNAL State : std_logic := '0'; -- accepeted debounce value - pressed or not pressed 
 
 BEGIN  
 
