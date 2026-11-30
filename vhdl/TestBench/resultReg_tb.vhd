@@ -1,7 +1,18 @@
 -- File: resultReg_tb.vhd
 -- Group: 35
 -- Authors: Jethro Rolfe
--- Purpose: Testbench for resultReg: checks load, enable, hold, clear and all 4-bit values
+--
+-- Purpose:
+-- Functional verification of resultReg.
+-- Verifies loading, enable control,
+-- value holding, clear operation,
+-- clear priority and all valid 4-bit values.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
