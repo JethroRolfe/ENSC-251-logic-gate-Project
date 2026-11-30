@@ -1,7 +1,18 @@
 -- File: scoreCompare_tb.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
--- Purpose: Testbench for scoreCompare: checks equal, both orders and 0 vs 9
+-- Authors: Jethro Rolfe, Yatin Mittal
+--
+-- Purpose:
+-- Functional verification of scoreCompare.
+-- Tests absolute score calculation for equal values,
+-- both subtraction orders, and boundary cases
+-- including 0 vs 9 and 9 vs 0.
+--
+-- Responsibility:
+-- The named authors are responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, test coverage and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
