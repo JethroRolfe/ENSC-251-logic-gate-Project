@@ -27,13 +27,13 @@ END targetGenerator;
 
 ARCHITECTURE Behavior OF targetGenerator IS 
 
-CONSTANT Seed : std_logic_vector(15 downto 0) := x"ACE1"; 
+CONSTANT Seed : std_logic_vector(15 downto 0) := x"ACE1"; -- starting value of LFSR to prevent lock up (all 0) 
 
 SIGNAL LfsrReg : std_logic_vector(15 downto 0) := Seed;
-SIGNAL TargetReg : unsigned(3 downto 0) := (OTHERS => '0'); 
+SIGNAL TargetReg : unsigned(3 downto 0) := (OTHERS => '0'); -- saved target digit
 SIGNAL Pending : std_logic := '0';   --a latch arroved but was 10 through 15.
-SIGNAL Feedback : std_logic;
-SIGNAL Candidate : unsigned(3 downto 0); 
+SIGNAL Feedback : std_logic; -- new bit that enters the register 
+SIGNAL Candidate : unsigned(3 downto 0); -- 4 bits of the lfsr, possible target
 
 BEGIN 
 
@@ -43,6 +43,7 @@ Candidate <= unsigned(LfsrReg(3 downto 0));
 PROCESS (Clkin)
 BEGIN 
 
+-- Hard reset, highest priority. reload the seed, new target 
 IF rising_edge(Clkin) THEN
 IF Clear = '1' THEN 
 LfsrReg <= Seed; 
@@ -50,18 +51,19 @@ TargetReg <= (OTHERS => '0');
 Pending <= '0'; 
 ELSE 
 
+-- safety guard to prevent it from going to all 0s
 IF LfsrReg = x"0000" THEN 
 LfsrReg <= Seed; 
 ELSE 
-LfsrReg <= LfsrReg(14 downto 0) & Feedback;
+LfsrReg <= LfsrReg(14 downto 0) & Feedback; -- drop the 15th bit, move the others up 
 END IF; 
-
+--capture a target or keep looking 
 IF Latch = '1' OR Pending = '1' THEN 
 IF Candidate <= 9 THEN 
-TargetReg <= Candidate; 
+TargetReg <= Candidate; -- valid digit 
 Pending <= '0';
 ELSE 
-Pending <= '1';
+Pending <= '1'; -- reject since its 10 - 15
 END IF;
 END IF;
 
@@ -69,7 +71,7 @@ END IF;
 END IF; 
 END PROCESS; 
 
-Target <= TargetReg; 
+Target <= TargetReg; -- send the digit to target reg 
 
 END Behavior; 
   
