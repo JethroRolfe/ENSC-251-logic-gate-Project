@@ -19,3 +19,9 @@ bak/
 # IDE
 .idea/workspace.xml
 .idea/shelf/
+
+# Questa simulation output
+waves/
+work/
+transcript
+*.wlf

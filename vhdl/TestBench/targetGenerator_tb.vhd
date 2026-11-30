@@ -1,3 +1,7 @@
+-- File: targetGenerator_tb.vhd
+-- Group: 35
+-- Authors: Yatin Mittal
+-- Purpose: Testbench for targetGenerator: checks reset, range 0 to 9, hold, all digits and Clear
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;

@@ -1,3 +1,7 @@
+-- File: debounce_tb.vhd
+-- Group: 35
+-- Authors: Yatin Mittal
+-- Purpose: Testbench for debounce: checks bounces on press and release are ignored and steady press and release are seen
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

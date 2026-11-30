@@ -1,3 +1,7 @@
+-- File: debounce.vhd
+-- Group: 35
+-- Authors: Yatin Mittal, Jethro Rolfe
+-- Purpose: Button synchronizer and debouncer, gives one clean level per press
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
