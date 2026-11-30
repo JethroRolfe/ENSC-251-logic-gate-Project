@@ -1,3 +1,7 @@
+-- File: scoreCompare.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Score as abs(paused digit - target digit)
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

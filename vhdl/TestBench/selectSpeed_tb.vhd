@@ -1,3 +1,7 @@
+-- File: selectSpeed_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for selectSpeed: checks all 8 switch codes and the EZ, MED, HARD tick timing
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

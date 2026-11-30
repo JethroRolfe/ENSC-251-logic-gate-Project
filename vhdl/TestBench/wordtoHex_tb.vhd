@@ -1,3 +1,7 @@
+-- File: wordtoHex_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for wordtoHex: checks game words on HEX5 to HEX0
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

@@ -235,19 +235,7 @@ set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -entity de10 -section_
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -entity de10 -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -entity de10 -section_id Top
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -entity de10 -section_id Top
-set_global_assignment -name VHDL_FILE vhdl/TestBench/wordtoHex_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/unsignToHex_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/stringToHex_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/sequenceCounter_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/selectSpeed_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/segDecoder_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/scoreCompare_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/resultReg_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/reactionTimerGameLoop_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/reactionTimer_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/PreScale_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/genericLoadClearReg_tb.vhd
-set_global_assignment -name VHDL_FILE vhdl/TestBench/targetGenerator_tb.vhd
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name VHDL_FILE vhdl/vhdl/wordtoHex.vhd
 set_global_assignment -name VHDL_FILE vhdl/vhdl/unsignToHex.vhd
 set_global_assignment -name VHDL_FILE vhdl/vhdl/targetGenerator.vhd
@@ -261,4 +249,5 @@ set_global_assignment -name VHDL_FILE vhdl/vhdl/reactionTimerGameLoop.vhd
 set_global_assignment -name VHDL_FILE vhdl/vhdl/reactionTimer.vhd
 set_global_assignment -name VHDL_FILE vhdl/vhdl/PreScale.vhd
 set_global_assignment -name VHDL_FILE vhdl/vhdl/genericLoadClearReg.vhd
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VHDL_FILE vhdl/vhdl/debounce.vhd
+set_global_assignment -name SDC_FILE simulation/questa/reactionTimerGame.sdc

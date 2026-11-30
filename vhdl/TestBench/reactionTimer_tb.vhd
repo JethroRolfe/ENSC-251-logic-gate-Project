@@ -1,3 +1,7 @@
+-- File: reactionTimer_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for reactionTimer: checks the top-level HEX and LED wiring and unused switches
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
@@ -8,6 +12,10 @@ END reactionTimer_tb;
 ARCHITECTURE Sim OF reactionTimer_tb IS
 
 component reactionTimerGame IS 
+GENERIC (EzN : INTEGER := 25;
+			MedN : INTEGER := 24;
+			HardN : INTEGER := 23;
+			DebounceN : INTEGER := 20 );
 PORT
 	(
 		CLOCK_50 : IN std_logic;
@@ -37,7 +45,7 @@ SIGNAL HEX5 : std_logic_vector(6 downto 0);
 CONSTANT ClkPeriod : TIME := 20 ns ; --worst case 
 BEGIN 
 
-DUT : reactionTimerGame port map ( CLOCK_50 => CLOCK_50, KEY => KEY, SW => SW, LEDR => LEDR, HEX0 => HEX0, HEX1 => HEX1, HEX2 => HEX2, HEX3 => HEX3, HEX4 => HEX4, HEX5 => HEX5 ); 
+DUT : reactionTimerGame generic map ( EzN => 10, MedN => 9, HardN => 8, DebounceN => 1 ) port map ( CLOCK_50 => CLOCK_50, KEY => KEY, SW => SW, LEDR => LEDR, HEX0 => HEX0, HEX1 => HEX1, HEX2 => HEX2, HEX3 => HEX3, HEX4 => HEX4, HEX5 => HEX5 ); 
 
 CLK : PROCESS
 	BEGIN
@@ -55,13 +63,13 @@ STIM : PROCESS							     --   Here furthest from next clock rise
 	wait for ClkPeriod*3;
 	assert HEX5 = "0010010" report "Start wrong (HEX5 /= S)" severity error; --Should be S
 	assert HEX0 = "1111111" report "Start wrong (HEX0 /= blank)" severity error; --Should be blank
-	assert LEDR = "0000000001" report "Start wrong (LEDR)" severity error; --Should be speed 001
+	assert LEDR = "0100000001" report "Start wrong (LEDR)" severity error; --Should be speed 001
 
 	--Press start
 	KEY <= "1101";
-	wait for ClkPeriod*3;
+	wait for ClkPeriod*8;
 	KEY <= "1111";
-	wait for ClkPeriod*3;
+	wait for ClkPeriod*8;
 	assert HEX5 = "0000110" report "Press start wrong (HEX5 /= E)" severity error; --Should be E
 	assert HEX4 = "0100100" report "Press start wrong (HEX4 /= Z)" severity error; --Should be Z
 

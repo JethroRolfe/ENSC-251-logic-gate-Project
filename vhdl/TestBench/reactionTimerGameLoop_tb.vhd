@@ -1,3 +1,7 @@
+-- File: reactionTimerGameLoop_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for reactionTimerGameLoop: checks the game displays and LEDs for the inputs
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
@@ -8,7 +12,10 @@ END reactionTimerGameLoop_tb;
 ARCHITECTURE Sim OF reactionTimerGameLoop_tb IS
 
 component reactionTimerGameLoop IS 
-GENERIC (EzN : INTEGER := 25 ); --Compare screen speed, 2^25 / 50 MHz (same as Ez)
+GENERIC (EzN : INTEGER := 25; --Compare screen speed, 2^25 / 50 MHz (same as Ez)
+			MedN : INTEGER := 24;
+			HardN : INTEGER := 23;
+			DebounceN : INTEGER := 20 );
 PORT
 	(
 		Clkin : IN std_logic;
@@ -47,27 +54,27 @@ SIGNAL INPUTS  : std_logic_vector(2 + 4 downto 0) := "0001111"; -- same as above
 	CONSTANT dontCare : std_logic_vector(6 downto 0) := "-------";
 
 	--                                                   HEX5   & HEX4  & HEX3  & HEX2  & HEX1  & HEX0  &   LEDR
-	CONSTANT start     : std_logic_vector(51 downto 0) := s     &  t    &  a    &  r    &  t    & blank    & "0000000001";
-	CONSTANT setupEZ   : std_logic_vector(51 downto 0) := e     &  z    & blank & blank & blank & blank    & "0000000001";
-	CONSTANT badSW     : std_logic_vector(51 downto 0) := s     &  t    &  a    &  r    &  t    & blank    & "0010000011";
-	CONSTANT setupMED  : std_logic_vector(51 downto 0) := m     &  e    &  d    & blank & blank & blank    & "0000000010";
+	CONSTANT start     : std_logic_vector(51 downto 0) := s     &  t    &  a    &  r    &  t    & blank    & "0100000001";
+	CONSTANT setupEZ   : std_logic_vector(51 downto 0) := e     &  z    & blank & blank & blank & blank    & "0100000001";
+	CONSTANT badSW     : std_logic_vector(51 downto 0) := s     &  t    &  a    &  r    &  t    & blank    & "0110000011";
+	CONSTANT setupMED  : std_logic_vector(51 downto 0) := m     &  e    &  d    & blank & blank & blank    & "0100000010";
 	CONSTANT p1Ready   : std_logic_vector(51 downto 0) := p     & one   & blank & blank & blank & blank    & "0100000010";
-	CONSTANT p1Target  : std_logic_vector(51 downto 0) := blank & blank & blank & blank & blank & dontCare & "0100000010";
-	CONSTANT p1Run     : std_logic_vector(51 downto 0) := blank & blank & blank & blank & blank & zero     & "0100000010";
-	CONSTANT p1Score   : std_logic_vector(51 downto 0) := blank & blank & blank & blank & blank & dontCare & "0100000010";
+	CONSTANT p1Target  : std_logic_vector(51 downto 0) := p     & one   & blank & dontCare & blank & blank    & "0100000010";
+	CONSTANT p1Run     : std_logic_vector(51 downto 0) := p     & one   & blank & dontCare & blank & zero     & "0100000010";
+	CONSTANT p1Score   : std_logic_vector(51 downto 0) := p     & one   & blank & blank & blank & dontCare & "0100000010";
 	CONSTANT p2Ready   : std_logic_vector(51 downto 0) := p     & two   & blank & blank & blank & blank    & "1000000010";
-	CONSTANT p2Target  : std_logic_vector(51 downto 0) := blank & blank & blank & blank & blank & dontCare & "1000000010";
-	CONSTANT p2Run     : std_logic_vector(51 downto 0) := blank & blank & blank & blank & blank & zero     & "1000000010";
-	CONSTANT p2Score   : std_logic_vector(51 downto 0) := blank & blank & blank & blank & blank & dontCare & "1000000010";
+	CONSTANT p2Target  : std_logic_vector(51 downto 0) := p     & two   & blank & dontCare & blank & blank    & "1000000010";
+	CONSTANT p2Run     : std_logic_vector(51 downto 0) := p     & two   & blank & dontCare & blank & zero     & "1000000010";
+	CONSTANT p2Score   : std_logic_vector(51 downto 0) := p     & two   & blank & blank & blank & dontCare & "1000000010";
 	CONSTANT compareP1 : std_logic_vector(51 downto 0) := p     & one   & blank & blank & blank & dontCare & "0000000010";
 	CONSTANT winnerTie : std_logic_vector(51 downto 0) := t     & i     & e     & blank & blank & blank    & "0000000010";
-	CONSTANT backStart : std_logic_vector(51 downto 0) := s     & t     & a     & r     & t     & blank    & "0000000010";
+	CONSTANT backStart : std_logic_vector(51 downto 0) := s     & t     & a     & r     & t     & blank    & "0100000010";
 
 
 CONSTANT ClkPeriod : Time := 20 ns; --More than enough time
 BEGIN 
 
-DUT : reactionTimerGameLoop port map ( Clkin => Clkin, KEY => KEY, SW => SW, HexOut => HexOut, LEDR => LEDR ); 
+DUT : reactionTimerGameLoop generic map ( EzN => 10, MedN => 9, HardN => 8, DebounceN => 1 ) port map ( Clkin => Clkin, KEY => KEY, SW => SW, HexOut => HexOut, LEDR => LEDR ); 
 
 CLK : PROCESS
 	BEGIN
@@ -87,7 +94,7 @@ STIM : PROCESS							  --   Here furthest from next clock rise
 
 	loop
 		INPUTS <= std_logic_vector(count); 
-		wait for ClkPeriod*3;
+		wait for ClkPeriod*8;
 
 		IF INPUTS = "0011111" THEN
 			assert HexOut & LEDR = start report "Start wrong" severity error; --Should show StArt

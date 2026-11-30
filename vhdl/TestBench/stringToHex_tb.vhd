@@ -1,3 +1,7 @@
+-- File: stringToHex_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for stringToHex: checks the letters and digits the game uses
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

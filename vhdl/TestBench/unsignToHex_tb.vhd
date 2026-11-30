@@ -1,3 +1,7 @@
+-- File: unsignToHex_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for unsignToHex: checks 0 to 9 and blank for 10 to 15
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

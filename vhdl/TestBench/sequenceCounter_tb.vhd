@@ -1,3 +1,7 @@
+-- File: sequenceCounter_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for sequenceCounter: checks load, enable and 9 to 0 wraparound
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

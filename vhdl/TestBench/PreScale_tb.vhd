@@ -1,3 +1,7 @@
+-- File: PreScale_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for PreScale: checks the gap between ticks is 2^N clocks
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

@@ -1,3 +1,7 @@
+-- File: unsignToHex.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Digit 0 to 9 to seven-segment pattern, blank for 10 to 15
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

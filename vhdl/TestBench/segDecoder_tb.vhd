@@ -1,3 +1,7 @@
+-- File: segDecoder_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for segDecoder: checks all 16 digits 0 to F
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

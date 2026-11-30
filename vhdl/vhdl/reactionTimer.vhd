@@ -1,10 +1,17 @@
--- Student Jethro Rolfe - 301638971; Student Kael Wickenhauser - 301643045; Student Yatin Mittal - 301642120
+-- File: reactionTimer.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: connects the game loop to the DE10-Standard keys, switches, LEDs and HEX displays
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
 
 ENTITY reactionTimerGame  IS
+GENERIC (EzN : INTEGER := 25;
+			MedN : INTEGER := 24;
+			HardN : INTEGER := 23;
+			DebounceN : INTEGER := 20 );
 PORT
 	(
 		CLOCK_50 : IN std_logic;
@@ -25,7 +32,10 @@ ARCHITECTURE Behavior OF reactionTimerGame IS
 SIGNAL HexOut : std_logic_vector(41 downto 0);
 
 component reactionTimerGameLoop is
-GENERIC (EzN : INTEGER := 25 );
+GENERIC (EzN : INTEGER := 25;
+			MedN : INTEGER := 24;
+			HardN : INTEGER := 23;
+			DebounceN : INTEGER := 20 );
 PORT
 	(
 		Clkin : IN std_logic;
@@ -38,7 +48,7 @@ END component;
 
 BEGIN
 
-GL0 : reactionTimerGameLoop port map ( Clkin => CLOCK_50, KEY => KEY, SW => SW(2 downto 0), HexOut => HexOut, LEDR => LEDR );
+GL0 : reactionTimerGameLoop generic map ( EzN => EzN, MedN => MedN, HardN => HardN, DebounceN => DebounceN ) port map ( Clkin => CLOCK_50, KEY => KEY, SW => SW(2 downto 0), HexOut => HexOut, LEDR => LEDR );
 
 HEX5 <= HexOut(41 downto 35);
 HEX4 <= HexOut(34 downto 28);

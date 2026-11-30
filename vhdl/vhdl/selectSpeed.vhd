@@ -1,8 +1,15 @@
+-- File: selectSpeed.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: speed select (EZ, MED, HARD), outputs: speed tick and speed word (EZ,MED.HARD)
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
 
-ENTITY selectSpeed is 
+ENTITY selectSpeed is
+	GENERIC ( EzN : INTEGER := 25;
+				 MedN : INTEGER := 24;
+				 HardN : INTEGER := 23 );
 	Port ( SeletedSpeed : in  std_logic_vector( 2 downto 0 );
 			 Clkin : in std_logic;
 			 toHex : out std_logic_vector( 41 downto 0 );
@@ -35,9 +42,9 @@ component wordtoHex is
 END component;
 BEGIN
 
-PS0 : PreScale generic map (N => 23) port map  (Clkin => Clkin, Clkout => hardclk); --Hard 2^26 / 50 MHz
-PS1 : PreScale generic map (N => 24) port map  (Clkin => Clkin, Clkout => medclk); --Med double the time of hard
-PS2 : PreScale generic map (N => 25) port map  (Clkin => Clkin, Clkout => ezclk); --Ez double the time of Med
+PS0 : PreScale generic map (N => HardN) port map  (Clkin => Clkin, Clkout => hardclk); --Hard 2^26 / 50 MHz
+PS1 : PreScale generic map (N => MedN) port map  (Clkin => Clkin, Clkout => medclk); --Med double the time of hard
+PS2 : PreScale generic map (N => EzN) port map  (Clkin => Clkin, Clkout => ezclk); --Ez double the time of Med
 WTH : wordtoHex port map ( mustBe6Char => stringOut, WordOut => toHex);
 
 PROCESS (Clkin)

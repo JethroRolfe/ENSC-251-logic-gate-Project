@@ -1,4 +1,8 @@
--- Student Jethro Rolfe - 301638971; Student Kael Wickenhauser - 301643045; Student Yatin Mittal - 301642120
+-- File: sequenceCounter.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Loadable 0 to 9 sequence counter
+
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;

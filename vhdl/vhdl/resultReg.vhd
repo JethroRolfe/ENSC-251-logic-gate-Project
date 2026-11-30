@@ -1,4 +1,7 @@
--- Student Jethro Rolfe - 301638971; Student Kael Wickenhauser - 301643045; Student Yatin Mittal - 301642120
+-- File: resultReg.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Player result register compontent from genericLoadClearReg
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;

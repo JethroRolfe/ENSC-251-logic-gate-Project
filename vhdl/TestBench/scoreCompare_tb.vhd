@@ -1,3 +1,7 @@
+-- File: scoreCompare_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for scoreCompare: checks equal, both orders and 0 vs 9
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

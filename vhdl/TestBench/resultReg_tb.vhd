@@ -1,3 +1,7 @@
+-- File: resultReg_tb.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: Testbench for resultReg: checks load, enable, hold, clear and all 4-bit values
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;

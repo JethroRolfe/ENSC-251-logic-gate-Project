@@ -1,4 +1,7 @@
--- Student Jethro Rolfe - 301638971; Student Kael Wickenhauser - 301643045; Student Yatin Mittal - 301642120
+-- File: segDecoder.vhd
+-- Group: 35
+-- Authors: Jethro Rolfe
+-- Purpose: 4-bit hex digit to seven-segment pattern decoder
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
