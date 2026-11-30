@@ -1,3 +1,17 @@
+-- File: debounce_tb.vhd
+-- Group: 35
+-- Authors: Yatin Mittal
+--
+-- Purpose:
+-- Functional verification of the debounce module.
+-- Verifies bounce rejection, stable button press
+-- detection, and stable button release detection.
+--
+-- Responsibility:
+-- The named author is responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
