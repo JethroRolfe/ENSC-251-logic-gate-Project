@@ -23,7 +23,7 @@ SIGNAL Candidate : unsigned(3 downto 0);
 
 BEGIN 
 
-Feedback <= LfsrReg(15) XOR Lfsr(14) XOR Lfsr(12) XOR Lfsr(3);
+Feedback <= LfsrReg(15) XOR LfsrReg(14) XOR LfsrReg(12) XOR LfsrReg(3);
 Candidate <= unsigned(LfsrReg(3 downto 0));
 
 PROCESS (Clkin)

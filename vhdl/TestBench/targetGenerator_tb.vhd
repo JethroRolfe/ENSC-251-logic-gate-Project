@@ -47,7 +47,7 @@ STIM : PROCESS
   BEGIN 
       FOR K IN 1 TO n LOOP
         WAIT UNTIL rising_edge(Clkin); 
-    END LOOPl 
+    END LOOP;
   END PROCEDURE; 
 BEGIN 
 -- Test 1: reset value
@@ -56,7 +56,7 @@ ASSERT Target = 0 REPORT "FAIL: target not 0 after reset" SEVERITY ERROR;
 Clear <= '0'; 
 -- Test 2: many rounds, latched at different times
 FOR i IN 1 to 120 LOOP
-  Tick(t + (i*7) MOD 23); 
+  Tick(5 + (i*7) MOD 23); 
   Latch <= '1'; Tick(1); Latch <= '0';
   Tick(MaxWait);
   T := Target; 
@@ -66,7 +66,7 @@ FOR i IN 1 to 120 LOOP
   Held := T; 
 --Test 3: Held with no Latch  
   Tick(20); 
-  ASSERT Target = Hled REPORT "FAIL: target changed without Latch" SEVERITY ERROR; 
+  ASSERT Target = Held REPORT "FAIL: target changed without Latch" SEVERITY ERROR; 
 END LOOP; 
 -- TEST 4 : Every digit from 0 to 9 appeared: 
 For d IN 0 TO 9 LOOP

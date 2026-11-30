@@ -24,7 +24,7 @@ PORT
 END component; 
 
 SIGNAL CLOCK_50 : std_logic := '0';
-SIGNAL KEY : std_logic_vector(3 downto 0) := (others => '0');
+SIGNAL KEY : std_logic_vector(3 downto 0) := (others => '1');
 SIGNAL SW : std_logic_vector(9 downto 0) := (others => '0');
 SIGNAL LEDR : std_logic_vector(9 downto 0);
 SIGNAL HEX0 : std_logic_vector(6 downto 0);
@@ -34,11 +34,44 @@ SIGNAL HEX3 : std_logic_vector(6 downto 0);
 SIGNAL HEX4 : std_logic_vector(6 downto 0);
 SIGNAL HEX5 : std_logic_vector(6 downto 0);
 
-CONSTANT MaxWait : INTEGER := 20; --worst case 
+CONSTANT ClkPeriod : TIME := 20 ns ; --worst case 
 BEGIN 
 
 DUT : reactionTimerGame port map ( CLOCK_50 => CLOCK_50, KEY => KEY, SW => SW, LEDR => LEDR, HEX0 => HEX0, HEX1 => HEX1, HEX2 => HEX2, HEX3 => HEX3, HEX4 => HEX4, HEX5 => HEX5 ); 
 
 CLK : PROCESS
+	BEGIN
+		CLOCK_50 <= '0'; wait for ClkPeriod/2;
+		CLOCK_50 <= '1'; wait for ClkPeriod/2;
+END Process;
 
+
+STIM : PROCESS							     --   Here furthest from next clock rise
+	BEGIN									     --   __↓   __    __    __
+	wait until falling_edge(CLOCK_50); -- _|  |__|  |__|  |__|  |_
+
+	--Start
+	SW <= "0000000001";
+	wait for ClkPeriod*3;
+	assert HEX5 = "0010010" report "Start wrong (HEX5 /= S)" severity error; --Should be S
+	assert HEX0 = "1111111" report "Start wrong (HEX0 /= blank)" severity error; --Should be blank
+	assert LEDR = "0000000001" report "Start wrong (LEDR)" severity error; --Should be speed 001
+
+	--Press start
+	KEY <= "1101";
+	wait for ClkPeriod*3;
+	KEY <= "1111";
+	wait for ClkPeriod*3;
+	assert HEX5 = "0000110" report "Press start wrong (HEX5 /= E)" severity error; --Should be E
+	assert HEX4 = "0100100" report "Press start wrong (HEX4 /= Z)" severity error; --Should be Z
+
+	--Unused switches
+	SW <= "1111111001";
+	wait for ClkPeriod*3;
+	assert HEX5 = "0000110" report "SW 9-3 wrong (changed the game)" severity error; --Should still be E
+
+	report "reactionTimer_tb done: no errors above means all tests passed";
+	wait for 100 ns;
+	assert false report "simulation ended" severity failure;
+END PROCESS;
 END Sim;

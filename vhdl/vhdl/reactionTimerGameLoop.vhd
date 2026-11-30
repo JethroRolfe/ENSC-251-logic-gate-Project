@@ -49,6 +49,7 @@ SIGNAL P1Number, P2Number : unsigned(3 downto 0);
 SIGNAL P1Score, P2Score : unsigned(3 downto 0);
 SIGNAL Phase : unsigned(1 downto 0) := "00";
 SIGNAL Target : unsigned(3 downto 0);
+SIGNAL TargetLatch : std_logic;
 
 --display
 SIGNAL Message : string(1 to 6);
@@ -112,10 +113,10 @@ component unsignToHex is
 END component;
 
 component targetGenerator is
-	Port (Clkin : IN std_logic;   --main 50 MHz clock
-         Clear : IN std_logic;   --reload seed, target = 0 
-         Latch : IN std_logic;   --one clock pulse to get a new target
-         Target : OUT unsigned(3 downto 0)   --latched target digit from 0 to 9  );
+	Port (Clkin : IN std_logic;  
+         Clear : IN std_logic;   
+         Latch : IN std_logic;   
+         Target : OUT unsigned(3 downto 0) );   
 END component;
 
 BEGIN
@@ -129,7 +130,7 @@ SR1 : scoreCompare port map ( ChoosenNumber => Target, PausedAtNumber => P1Numbe
 SR2 : scoreCompare port map ( ChoosenNumber => Target, PausedAtNumber => P2Number, Score => P2Score );
 WTH : wordtoHex port map ( mustBe6Char => Message, WordOut => MessageHex );
 UH0 : unsignToHex port map ( D => Digit0, Y => Digit0Hex );
-TG0 : targetGenerator port map ( Clkin => Clkin, Clear => , Latch => , Target => Target );
+TG0 : targetGenerator port map ( Clkin => Clkin, Clear => HardReset, Latch => TargetLatch, Target => Target );
 
 SeqVector <= std_logic_vector(SeqNumber);
 P1Number <= unsigned(P1Reg);
@@ -214,9 +215,10 @@ SeqEnable <= SpeedTick WHEN (State = Player1_Run OR State = Player2_Run) AND Sto
 P1Enable <= StopPress WHEN State = Player1_Run ELSE '0';
 P2Enable <= StopPress WHEN State = Player2_Run ELSE '0';
 ResultClear <= '1' WHEN State = Start OR HardReset = '1' ELSE '0';
+TargetLatch <= StartPress WHEN State = Player1_Ready OR State = Player2_Ready ELSE '0';
 
 -- Each State Shows:
-PROCESS (State, Phase, SeqNumber, P1Score, P2Score)
+PROCESS (State, Phase, SeqNumber, P1Score, P2Score, Target)
 BEGIN
 Message <= "      ";
 Digit0 <= SeqNumber;
@@ -229,7 +231,7 @@ Show0 <= '0';
 		WHEN Player1_Ready =>
 						Message <= "P1    ";
 		WHEN Player1_Target =>
-						Digit0 <= ChoosenNumber; Show0 <= '1';
+						Digit0 <= Target; Show0 <= '1';
 		WHEN Player1_Run =>
 						Show0 <= '1';
 		WHEN Player1_Score =>
@@ -237,7 +239,7 @@ Show0 <= '0';
 		WHEN Player2_Ready =>
 						Message <= "P2    ";
 		WHEN Player2_Target =>
-						Digit0 <= ChoosenNumber; Show0 <= '1';
+						Digit0 <= Target; Show0 <= '1';
 		WHEN Player2_Run =>
 						Show0 <= '1';
 		WHEN Player2_Score =>
@@ -273,7 +275,7 @@ END PROCESS;
 
 LEDR(2 downto 0) <= SpeedReg;
 LEDR(6 downto 3) <= "0000";
-LEDR(7) <= '1' WHEN State = SetupFlashing AND SpeedValid = '0' ELSE '0'; --bad speed
+LEDR(7) <= '1' WHEN State = SetupFlashing AND SpeedValid = '0' ELSE '0'; 
 LEDR(8) <= '1' WHEN State = Player1_Ready OR State = Player1_Target OR State = Player1_Run OR State = Player1_Score ELSE '0'; --player 1
 LEDR(9) <= '1' WHEN State = Player2_Ready OR State = Player2_Target OR State = Player2_Run OR State = Player2_Score ELSE '0'; --player 2
 
