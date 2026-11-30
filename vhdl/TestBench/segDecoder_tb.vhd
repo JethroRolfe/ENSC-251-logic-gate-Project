@@ -1,7 +1,18 @@
 -- File: segDecoder_tb.vhd
 -- Group: 35
--- Authors: Jethro Rolfe
--- Purpose: Testbench for segDecoder: checks all 16 digits 0 to F
+-- Authors: Jethro Rolfe, Yatin Mittal
+--
+-- Purpose:
+-- Functional verification of segDecoder.
+-- Tests seven-segment display decoding for all
+-- 16 hexadecimal values (0 through F) to verify
+-- the correct output pattern for each digit.
+--
+-- Responsibility:
+-- The named authors are responsible for this code and
+-- can explain its design, implementation, simulation
+-- methodology, test coverage and verification results.
+
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 USE ieee.numeric_std.all;
